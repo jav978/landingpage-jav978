@@ -978,7 +978,7 @@ function App() {
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
               <a
                 href="#contact"
-                className="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 dark:from-cyan-500 dark:to-indigo-600 hover:from-indigo-500 hover:to-cyan-400 text-white font-extrabold text-sm shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105 active:scale-95 transition-all text-center"
+                className="w-full sm:w-auto px-8 sm:px-10 py-4 rounded-full bg-cyan-500 text-slate-900 font-extrabold text-sm sm:text-base tracking-tight shadow-[0_0_24px_rgba(6,182,212,0.55)] dark:shadow-[0_0_36px_rgba(6,182,212,0.75)] hover:bg-cyan-400 hover:shadow-[0_0_48px_rgba(6,182,212,0.85)] hover:scale-105 active:scale-95 transition-all duration-300 text-center"
               >
                 {t.hero.ctaPrimary}
               </a>
@@ -1007,25 +1007,25 @@ function App() {
 
               {/* Floating Glass Badges */}
               {/* 1. Design Badge */}
-              <div className="absolute top-[8%] left-[-2%] sm:left-[-4%] lg:left-[-6%] z-20 w-14 h-14 sm:w-16 sm:h-16 md:w-18 md:h-18 rounded-2xl bg-cyan-500/15 dark:bg-cyan-950/70 border border-cyan-400/40 dark:border-cyan-400/50 backdrop-blur-xl flex flex-col items-center justify-center shadow-lg shadow-cyan-500/20 hero-card-anim delay-0 text-center px-1">
+              <div className="absolute top-[8%] left-[-2%] sm:left-[-4%] lg:left-[-6%] z-20 w-14 h-14 sm:w-16 sm:h-16 md:w-18 md:h-18 rounded-2xl bg-cyan-500/15 dark:bg-cyan-950/70 border border-cyan-400/40 dark:border-cyan-400/50 backdrop-blur-xl flex flex-col items-center justify-center shadow-lg shadow-cyan-500/20 hero-card-anim delay-0 text-center px-1 transition-all duration-300 hover:-translate-y-[2px] hover:border-cyan-300/80 dark:hover:border-cyan-300 hover:shadow-[0_0_28px_rgba(6,182,212,0.6)]">
                 <span className="text-[8px] sm:text-[10px] font-black text-cyan-600 dark:text-cyan-300 uppercase tracking-wider">Design</span>
                 <span className="text-[9px] sm:text-xs font-bold text-slate-900 dark:text-white leading-tight">UI · UX</span>
               </div>
 
               {/* 2. Code Badge */}
-              <div className="absolute top-[-2%] right-[2%] sm:right-[4%] lg:right-[4%] z-20 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-amber-500/15 dark:bg-amber-950/70 border border-amber-400/40 dark:border-amber-400/50 backdrop-blur-xl flex flex-col items-center justify-center shadow-lg shadow-amber-500/20 hero-card-anim delay-200 text-center">
-                <span className="text-[8px] sm:text-[10px] font-black text-amber-600 dark:text-amber-400 uppercase tracking-wider">Code</span>
+              <div className="absolute top-[-2%] right-[2%] sm:right-[4%] lg:right-[4%] z-20 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-indigo-500/15 dark:bg-indigo-950/70 border border-indigo-400/40 dark:border-indigo-400/50 backdrop-blur-xl flex flex-col items-center justify-center shadow-lg shadow-indigo-500/20 hero-card-anim delay-200 text-center transition-all duration-300 hover:-translate-y-[2px] hover:border-indigo-300/80 dark:hover:border-indigo-300 hover:shadow-[0_0_28px_rgba(99,102,241,0.6)]">
+                <span className="text-[8px] sm:text-[10px] font-black text-indigo-600 dark:text-indigo-300 uppercase tracking-wider">Code</span>
                 <span className="text-[9px] sm:text-xs font-bold text-slate-900 dark:text-white leading-tight">React / Vue</span>
               </div>
 
               {/* 3. DevOps Badge */}
-              <div className="absolute bottom-[18%] left-[-4%] sm:left-[-6%] lg:left-[-8%] z-20 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-purple-500/15 dark:bg-purple-950/70 border border-purple-400/40 dark:border-purple-400/50 backdrop-blur-xl flex flex-col items-center justify-center shadow-lg shadow-purple-500/20 hero-card-anim delay-400 text-center">
-                <span className="text-[8px] sm:text-[10px] font-black text-purple-600 dark:text-purple-300 uppercase tracking-wider">DevOps</span>
+              <div className="absolute bottom-[18%] left-[-4%] sm:left-[-6%] lg:left-[-8%] z-20 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-emerald-500/15 dark:bg-emerald-950/70 border border-emerald-400/40 dark:border-emerald-400/50 backdrop-blur-xl flex flex-col items-center justify-center shadow-lg shadow-emerald-500/20 hero-card-anim delay-400 text-center transition-all duration-300 hover:-translate-y-[2px] hover:border-emerald-300/80 dark:hover:border-emerald-300 hover:shadow-[0_0_28px_rgba(16,185,129,0.6)]">
+                <span className="text-[8px] sm:text-[10px] font-black text-emerald-600 dark:text-emerald-300 uppercase tracking-wider">DevOps</span>
                 <span className="text-[9px] sm:text-xs font-bold text-slate-900 dark:text-white leading-tight">Cloud / Backend</span>
               </div>
 
               {/* 4. Live Dev Status Badge */}
-              <div className="absolute bottom-[6%] right-[2%] sm:right-[4%] lg:right-[4%] z-20 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-emerald-500/40 dark:border-emerald-400/40 backdrop-blur-xl flex items-center gap-2 shadow-xl shadow-emerald-500/20">
+              <div className="absolute bottom-[6%] right-[2%] sm:right-[4%] lg:right-[4%] z-20 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-emerald-500/40 dark:border-emerald-400/40 backdrop-blur-xl flex items-center gap-2 shadow-xl shadow-emerald-500/20 transition-all duration-300 hover:-translate-y-[2px] hover:border-emerald-300/80 dark:hover:border-emerald-300 hover:shadow-[0_0_28px_rgba(16,185,129,0.6)]">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
                 <span className="text-[10px] sm:text-xs font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">100% Dev</span>
               </div>
@@ -1112,7 +1112,7 @@ function App() {
                     </div>
                     <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100 dark:border-white/5">
                       {cat.skills.map((skill, si) => (
-                        <span key={si} className="text-[10.5px] font-semibold px-2 py-0.5 rounded-md bg-slate-100/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/50 dark:border-white/5">
+                        <span key={si} className="text-[10.5px] sm:text-xs font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md bg-slate-100/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/50 dark:border-white/5 transition-all duration-300 group-hover:-translate-y-[1px] group-hover:border-cyan-400/70 dark:group-hover:border-cyan-300 group-hover:shadow-[0_0_14px_rgba(6,182,212,0.4)]">
                           {skill}
                         </span>
                       ))}
