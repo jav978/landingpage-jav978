@@ -37,13 +37,16 @@
   box-shadow: 0 25px 45px -12px rgba(249, 115, 22, 0.2), 0 0 0 1px rgba(249, 115, 22, 0.4);
 }
 
-/* Background Grids & Ambient Glow Spheres */
+/* Background Grids & Ambient Glow Spheres (GPU-friendly, zero blur-filter jank) */
 .ambient-glow {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(130px);
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 40%, transparent 72%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 40%, transparent 72%);
+  transform: scale(1.6) translateZ(0);
   pointer-events: none;
   z-index: 1;
+  contain: layout style paint;
 }
 
 .bg-glow-radial-dark {
@@ -144,6 +147,14 @@
 /* Theme defaults */
 :root {
   color-scheme: light dark;
+}
+
+/* Atomic theme switch: prevent desynchronized transitions & color flashes */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
 }
 
 /* Glassmorphism & Surface Tokens */

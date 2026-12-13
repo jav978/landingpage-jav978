@@ -660,7 +660,12 @@ const PROJECT_DETAILS: { [key: string]: { es: ProjectDetail; en: ProjectDetail }
 
 function App() {
   const [lang, setLang] = useState<"es" | "en">("es");
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">(() => {
+    if (typeof window !== "undefined") {
+      return localStorage.getItem("theme") === "light" ? "light" : "dark";
+    }
+    return "dark";
+  });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -686,15 +691,22 @@ function App() {
   }, []);
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-      setShowBackToTop(window.scrollY > 300);
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const y = window.scrollY;
+        setIsScrolled(y > 20);
+        setShowBackToTop(y > 300);
+        ticking = false;
+      });
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Theme application
+  // Theme application (sync on mount and external state changes)
   useEffect(() => {
     const root = window.document.documentElement;
     if (theme === "dark") {
@@ -704,6 +716,7 @@ function App() {
       root.classList.remove("dark");
       root.style.colorScheme = "light";
     }
+    localStorage.setItem("theme", theme);
   }, [theme]);
 
   // Language application to html document
@@ -718,7 +731,29 @@ function App() {
   };
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    const root = window.document.documentElement;
+
+    // Disable all CSS transitions for a single atomic repaint (no flashes/desync)
+    root.classList.add("theme-switching");
+    if (nextTheme === "dark") {
+      root.classList.add("dark");
+      root.style.colorScheme = "dark";
+    } else {
+      root.classList.remove("dark");
+      root.style.colorScheme = "light";
+    }
+    localStorage.setItem("theme", nextTheme);
+    // Force synchronous style recalculation while transitions are disabled
+    void root.offsetHeight;
+
+    setTheme(nextTheme);
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        root.classList.remove("theme-switching");
+      });
+    });
   };
 
   const handleContactSubmit = async (e: React.FormEvent) => {
@@ -782,7 +817,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#07080c] text-slate-900 dark:text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-900 dark:selection:text-cyan-200 transition-colors duration-200 overflow-x-hidden bg-grid-pattern relative">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#07080c] text-slate-900 dark:text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-900 dark:selection:text-cyan-200 overflow-x-hidden bg-grid-pattern relative">
 
       {/* Floating Navbar Container */}
       <header className="fixed top-0 left-0 right-0 z-50 pt-3 pb-2 transition-all duration-300 pointer-events-none">
@@ -1035,6 +1070,8 @@ function App() {
                 <img
                   src={heroImg}
                   alt="José Vásquez"
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-full object-cover object-top scale-110"
                 />
               </div>
@@ -1300,6 +1337,7 @@ function App() {
                     <img
                       src={schoolManagementPreview}
                       alt={PROJECT_DETAILS.school_management[lang].title}
+                      decoding="async"
                       className="w-full h-auto object-cover transform group-hover:scale-[1.02] transition-transform duration-500"
                     />
                     {/* Live Badge Overlay */}
@@ -1428,7 +1466,7 @@ function App() {
                 >
                   <div>
                     <div className="aspect-video w-full rounded-2xl bg-slate-100 dark:bg-slate-950 mb-5 overflow-hidden flex items-center justify-center border border-slate-200 dark:border-white/10 relative group-hover:scale-[1.02] transition-transform">
-                      <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
+                      <img src={project.image} alt={project.title} decoding="async" className="w-full h-full object-cover" />
                     </div>
                     <div className="inline-flex px-3 py-1 rounded-full bg-cyan-500/10 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/30 text-cyan-700 dark:text-cyan-300 text-[10px] font-extrabold tracking-wider uppercase mb-3 max-w-full truncate">
                       {project.tag}
