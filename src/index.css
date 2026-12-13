@@ -37,16 +37,33 @@
   box-shadow: 0 25px 45px -12px rgba(249, 115, 22, 0.2), 0 0 0 1px rgba(249, 115, 22, 0.4);
 }
 
-/* Background Grids & Ambient Glow Spheres (GPU-friendly, zero blur-filter jank) */
+/* Background Grids & Ambient Glow Spheres (pure radial-gradient: zero mask/blur GPU artifacts) */
 .ambient-glow {
   position: absolute;
   border-radius: 9999px;
-  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 40%, transparent 72%);
-  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 40%, transparent 72%);
-  transform: scale(1.6) translateZ(0);
   pointer-events: none;
   z-index: 1;
-  contain: layout style paint;
+}
+
+.ambient-glow-indigo {
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.24) 0%, rgba(99, 102, 241, 0.09) 40%, transparent 70%);
+}
+.dark .ambient-glow-indigo {
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.20) 0%, rgba(79, 70, 229, 0.08) 38%, transparent 70%);
+}
+
+.ambient-glow-cyan {
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.24) 0%, rgba(6, 182, 212, 0.09) 40%, transparent 70%);
+}
+.dark .ambient-glow-cyan {
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, rgba(6, 182, 212, 0.07) 38%, transparent 70%);
+}
+
+.ambient-glow-emerald {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.20) 0%, rgba(16, 185, 129, 0.07) 40%, transparent 70%);
+}
+.dark .ambient-glow-emerald {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0.05) 38%, transparent 70%);
 }
 
 .bg-glow-radial-dark {
@@ -73,8 +90,8 @@
 
 :root:not(.dark) .bg-grid-pattern {
   background-image: 
-    linear-gradient(to right, rgba(15, 23, 42, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.02) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
 }
 
 /* Hero Frame & Animations */

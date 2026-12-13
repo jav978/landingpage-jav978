@@ -817,7 +817,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#07080c] text-slate-900 dark:text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-900 dark:selection:text-cyan-200 overflow-x-hidden bg-grid-pattern relative">
+    <div className="min-h-screen bg-[#eef2f7] dark:bg-[#07080c] text-slate-900 dark:text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-900 dark:selection:text-cyan-200 overflow-x-hidden bg-grid-pattern relative">
 
       {/* Floating Navbar Container */}
       <header className="fixed top-0 left-0 right-0 z-50 pt-3 pb-2 transition-all duration-300 pointer-events-none">
@@ -983,9 +983,9 @@ function App() {
       {/* Hero Section */}
       <section id="home" className="relative min-h-screen flex items-center justify-center pt-28 sm:pt-32 md:pt-36 lg:pt-36 pb-16 lg:pb-24 overflow-hidden scroll-mt-28">
         {/* Ambient Blur Background Spheres */}
-        <div className="ambient-glow top-[12%] left-[8%] w-[280px] sm:w-[420px] h-[280px] sm:h-[420px] bg-indigo-500/15 dark:bg-indigo-600/20" />
-        <div className="ambient-glow bottom-[12%] right-[5%] w-[300px] sm:w-[460px] h-[300px] sm:h-[460px] bg-cyan-500/15 dark:bg-cyan-500/20" />
-        <div className="ambient-glow top-[50%] left-[45%] w-[220px] sm:w-[350px] h-[220px] sm:h-[350px] bg-emerald-500/10 dark:bg-emerald-500/15" />
+        <div className="ambient-glow ambient-glow-indigo top-[4%] left-[0%] w-[420px] sm:w-[620px] h-[420px] sm:h-[620px]" />
+        <div className="ambient-glow ambient-glow-cyan bottom-[4%] right-[0%] w-[440px] sm:w-[660px] h-[440px] sm:h-[660px]" />
+        <div className="ambient-glow ambient-glow-emerald top-[40%] left-[38%] w-[340px] sm:w-[520px] h-[340px] sm:h-[520px]" />
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 z-10 grid gap-8 sm:gap-12 items-center lg:grid-cols-[1.15fr_0.85fr]">
           <div className="text-center lg:text-left lg:max-w-xl">
@@ -997,9 +997,9 @@ function App() {
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-3xl mx-auto lg:mx-0 leading-[1.15] mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-3xl mx-auto lg:mx-0 leading-[1.12] mb-6">
               {t.hero.title}
-              <span className="block bg-gradient-to-r from-indigo-600 via-cyan-500 to-emerald-500 dark:from-cyan-400 dark:via-purple-400 dark:to-emerald-400 bg-clip-text text-transparent mt-1">
+              <span className="block text-2xl sm:text-3xl md:text-4xl xl:text-[2.85rem] font-bold bg-gradient-to-r from-indigo-600 via-cyan-600 to-emerald-600 dark:from-cyan-400 dark:via-purple-400 dark:to-emerald-400 bg-clip-text text-transparent mt-2 leading-[1.18]">
                 {t.hero.titleHighlight}
               </span>
             </h1>
@@ -1010,23 +1010,23 @@ function App() {
             </p>
 
             {/* Call to Actions */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3 mb-10">
               <a
                 href="#contact"
-                className="w-full sm:w-auto px-8 sm:px-10 py-4 rounded-full bg-cyan-500 text-slate-900 font-extrabold text-sm sm:text-base tracking-tight shadow-[0_0_24px_rgba(6,182,212,0.55)] dark:shadow-[0_0_36px_rgba(6,182,212,0.75)] hover:bg-cyan-400 hover:shadow-[0_0_48px_rgba(6,182,212,0.85)] hover:scale-105 active:scale-95 transition-all duration-300 text-center"
+                className="w-full sm:w-auto px-6 sm:px-7 py-3.5 rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white shadow-lg shadow-indigo-500/25 hover:shadow-xl hover:shadow-cyan-500/30 dark:bg-none dark:bg-cyan-500 dark:text-slate-900 dark:hover:bg-cyan-400 dark:shadow-[0_0_36px_rgba(6,182,212,0.75)] dark:hover:shadow-[0_0_48px_rgba(6,182,212,0.85)] font-extrabold text-sm tracking-tight hover:scale-105 active:scale-95 transition-all duration-300 text-center whitespace-nowrap"
               >
                 {t.hero.ctaPrimary}
               </a>
               <button
                 onClick={() => setIsCvModalOpen(true)}
-                className="w-full sm:w-auto px-7 py-4 rounded-full bg-white/90 dark:bg-slate-900/90 border border-cyan-500/40 text-slate-800 dark:text-slate-100 font-extrabold text-sm hover:bg-cyan-50 dark:hover:bg-slate-800 hover:text-cyan-600 dark:hover:text-cyan-300 transition-all backdrop-blur-md text-center shadow-md flex items-center justify-center gap-2 cursor-pointer hover:scale-105 active:scale-95"
+                className="w-full sm:w-auto px-5 sm:px-6 py-3.5 rounded-full bg-white/90 dark:bg-slate-900/90 border border-cyan-500/50 dark:border-cyan-500/40 text-slate-800 dark:text-slate-100 font-extrabold text-sm hover:bg-cyan-50 dark:hover:bg-slate-800 hover:text-cyan-700 dark:hover:text-cyan-300 transition-all backdrop-blur-md text-center shadow-md shadow-slate-900/5 flex items-center justify-center gap-2 cursor-pointer hover:scale-105 active:scale-95 whitespace-nowrap"
               >
-                <FileText className="w-4 h-4 text-cyan-500 dark:text-cyan-400" />
+                <FileText className="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
                 <span>{t.cv.button}</span>
               </button>
               <a
                 href="#services"
-                className="w-full sm:w-auto px-7 py-4 rounded-full bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-slate-800 dark:text-slate-200 font-bold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-cyan-300 transition-all backdrop-blur-md text-center shadow-sm"
+                className="w-full sm:w-auto px-5 sm:px-6 py-3.5 rounded-full bg-white/85 dark:bg-slate-900/80 border border-slate-300/80 dark:border-white/10 text-slate-800 dark:text-slate-200 font-bold text-sm hover:bg-white dark:hover:bg-slate-800 hover:border-indigo-400/60 hover:text-indigo-600 dark:hover:text-cyan-300 transition-all backdrop-blur-md text-center shadow-md shadow-slate-900/5 whitespace-nowrap"
               >
                 {t.hero.ctaSecondary}
               </a>
@@ -1042,25 +1042,25 @@ function App() {
 
               {/* Floating Glass Badges */}
               {/* 1. Design Badge */}
-              <div className="absolute top-[8%] left-[-2%] sm:left-[-4%] lg:left-[-6%] z-20 w-14 h-14 sm:w-16 sm:h-16 md:w-18 md:h-18 rounded-2xl bg-cyan-500/15 dark:bg-cyan-950/70 border border-cyan-400/40 dark:border-cyan-400/50 backdrop-blur-xl flex flex-col items-center justify-center shadow-lg shadow-cyan-500/20 hero-card-anim delay-0 text-center px-1 transition-all duration-300 hover:-translate-y-[2px] hover:border-cyan-300/80 dark:hover:border-cyan-300 hover:shadow-[0_0_28px_rgba(6,182,212,0.6)]">
-                <span className="text-[8px] sm:text-[10px] font-black text-cyan-600 dark:text-cyan-300 uppercase tracking-wider">Design</span>
+              <div className="absolute top-[8%] left-[-2%] sm:left-[-4%] lg:left-[-6%] z-20 w-14 h-14 sm:w-16 sm:h-16 md:w-18 md:h-18 rounded-2xl bg-white/80 dark:bg-cyan-950/70 border border-cyan-500/40 dark:border-cyan-400/50 backdrop-blur-xl flex flex-col items-center justify-center shadow-lg shadow-cyan-900/10 dark:shadow-cyan-500/20 hero-card-anim delay-0 text-center px-1 transition-all duration-300 hover:-translate-y-[2px] hover:border-cyan-500/80 dark:hover:border-cyan-300 hover:shadow-[0_0_28px_rgba(6,182,212,0.45)] dark:hover:shadow-[0_0_28px_rgba(6,182,212,0.6)]">
+                <span className="text-[8px] sm:text-[10px] font-black text-cyan-700 dark:text-cyan-300 uppercase tracking-wider">Design</span>
                 <span className="text-[9px] sm:text-xs font-bold text-slate-900 dark:text-white leading-tight">UI · UX</span>
               </div>
 
               {/* 2. Code Badge */}
-              <div className="absolute top-[-2%] right-[2%] sm:right-[4%] lg:right-[4%] z-20 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-indigo-500/15 dark:bg-indigo-950/70 border border-indigo-400/40 dark:border-indigo-400/50 backdrop-blur-xl flex flex-col items-center justify-center shadow-lg shadow-indigo-500/20 hero-card-anim delay-200 text-center transition-all duration-300 hover:-translate-y-[2px] hover:border-indigo-300/80 dark:hover:border-indigo-300 hover:shadow-[0_0_28px_rgba(99,102,241,0.6)]">
-                <span className="text-[8px] sm:text-[10px] font-black text-indigo-600 dark:text-indigo-300 uppercase tracking-wider">Code</span>
+              <div className="absolute top-[-2%] right-[2%] sm:right-[4%] lg:right-[4%] z-20 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-white/80 dark:bg-indigo-950/70 border border-indigo-500/40 dark:border-indigo-400/50 backdrop-blur-xl flex flex-col items-center justify-center shadow-lg shadow-indigo-900/10 dark:shadow-indigo-500/20 hero-card-anim delay-200 text-center transition-all duration-300 hover:-translate-y-[2px] hover:border-indigo-500/80 dark:hover:border-indigo-300 hover:shadow-[0_0_28px_rgba(99,102,241,0.45)] dark:hover:shadow-[0_0_28px_rgba(99,102,241,0.6)]">
+                <span className="text-[8px] sm:text-[10px] font-black text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">Code</span>
                 <span className="text-[9px] sm:text-xs font-bold text-slate-900 dark:text-white leading-tight">React / Vue</span>
               </div>
 
               {/* 3. DevOps Badge */}
-              <div className="absolute bottom-[18%] left-[-4%] sm:left-[-6%] lg:left-[-8%] z-20 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-emerald-500/15 dark:bg-emerald-950/70 border border-emerald-400/40 dark:border-emerald-400/50 backdrop-blur-xl flex flex-col items-center justify-center shadow-lg shadow-emerald-500/20 hero-card-anim delay-400 text-center transition-all duration-300 hover:-translate-y-[2px] hover:border-emerald-300/80 dark:hover:border-emerald-300 hover:shadow-[0_0_28px_rgba(16,185,129,0.6)]">
-                <span className="text-[8px] sm:text-[10px] font-black text-emerald-600 dark:text-emerald-300 uppercase tracking-wider">DevOps</span>
+              <div className="absolute bottom-[18%] left-[-4%] sm:left-[-6%] lg:left-[-8%] z-20 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-white/80 dark:bg-emerald-950/70 border border-emerald-500/40 dark:border-emerald-400/50 backdrop-blur-xl flex flex-col items-center justify-center shadow-lg shadow-emerald-900/10 dark:shadow-emerald-500/20 hero-card-anim delay-400 text-center transition-all duration-300 hover:-translate-y-[2px] hover:border-emerald-500/80 dark:hover:border-emerald-300 hover:shadow-[0_0_28px_rgba(16,185,129,0.45)] dark:hover:shadow-[0_0_28px_rgba(16,185,129,0.6)]">
+                <span className="text-[8px] sm:text-[10px] font-black text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">DevOps</span>
                 <span className="text-[9px] sm:text-xs font-bold text-slate-900 dark:text-white leading-tight">Cloud / Backend</span>
               </div>
 
               {/* 4. Live Dev Status Badge */}
-              <div className="absolute bottom-[6%] right-[2%] sm:right-[4%] lg:right-[4%] z-20 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-emerald-500/40 dark:border-emerald-400/40 backdrop-blur-xl flex items-center gap-2 shadow-xl shadow-emerald-500/20 transition-all duration-300 hover:-translate-y-[2px] hover:border-emerald-300/80 dark:hover:border-emerald-300 hover:shadow-[0_0_28px_rgba(16,185,129,0.6)]">
+              <div className="absolute bottom-[6%] right-[2%] sm:right-[4%] lg:right-[4%] z-20 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-emerald-500/50 dark:border-emerald-400/40 backdrop-blur-xl flex items-center gap-2 shadow-lg shadow-emerald-900/10 dark:shadow-emerald-500/20 transition-all duration-300 hover:-translate-y-[2px] hover:border-emerald-500/80 dark:hover:border-emerald-300 hover:shadow-[0_0_28px_rgba(16,185,129,0.45)] dark:hover:shadow-[0_0_28px_rgba(16,185,129,0.6)]">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
                 <span className="text-[10px] sm:text-xs font-black text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">100% Dev</span>
               </div>
@@ -1094,10 +1094,10 @@ function App() {
       </section>
 
       {/* My Advantage & Skills Section */}
-      <section className="py-20 sm:py-24 border-t border-slate-200/80 dark:border-white/10 bg-white/50 dark:bg-slate-950/50 relative overflow-hidden scroll-mt-24">
+      <section className="py-20 sm:py-24 border-t border-slate-300/60 dark:border-white/10 bg-[#e6ecf4]/60 dark:bg-slate-950/50 relative overflow-hidden scroll-mt-24">
         {/* Ambient Glows */}
-        <div className="ambient-glow top-[20%] right-[10%] w-[320px] h-[320px] bg-indigo-500/10 dark:bg-indigo-500/15" />
-        <div className="ambient-glow bottom-[15%] left-[10%] w-[320px] h-[320px] bg-cyan-500/10 dark:bg-cyan-500/15" />
+        <div className="ambient-glow ambient-glow-indigo top-[10%] right-[4%] w-[460px] h-[460px]" />
+        <div className="ambient-glow ambient-glow-cyan bottom-[6%] left-[4%] w-[460px] h-[460px]" />
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 z-10 relative">
           <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-14 items-center">
@@ -1138,7 +1138,7 @@ function App() {
                 return (
                   <div
                     key={i}
-                    className="p-5 rounded-2xl bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/10 hover:border-cyan-500/50 dark:hover:border-cyan-400/50 hover:shadow-xl hover:shadow-cyan-500/10 transition-all flex flex-col justify-between animated-gradient-border backdrop-blur-md group"
+                    className="p-5 rounded-2xl bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-white/10 shadow-md shadow-slate-900/5 dark:shadow-none hover:border-cyan-500/50 dark:hover:border-cyan-400/50 hover:shadow-xl hover:shadow-cyan-500/10 transition-all flex flex-col justify-between animated-gradient-border backdrop-blur-md group"
                   >
                     <div>
                       <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800/80 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
@@ -1164,10 +1164,10 @@ function App() {
       </section>
 
       {/* Services Section */}
-      <section id="services" className="py-20 sm:py-24 border-t border-slate-200/80 dark:border-white/10 bg-slate-50/50 dark:bg-[#07080c] relative overflow-hidden scroll-mt-24">
+      <section id="services" className="py-20 sm:py-24 border-t border-slate-300/60 dark:border-white/10 bg-[#eef2f7]/80 dark:bg-[#07080c] relative overflow-hidden scroll-mt-24">
         {/* Ambient Glows */}
-        <div className="ambient-glow top-[25%] right-[5%] w-[260px] h-[260px] bg-cyan-500/15 dark:bg-cyan-500/20" />
-        <div className="ambient-glow bottom-[15%] left-[5%] w-[280px] h-[280px] bg-indigo-500/15 dark:bg-indigo-500/20" />
+        <div className="ambient-glow ambient-glow-cyan top-[15%] right-[0%] w-[400px] h-[400px]" />
+        <div className="ambient-glow ambient-glow-indigo bottom-[8%] left-[0%] w-[420px] h-[420px]" />
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 z-10 relative">
 
@@ -1218,7 +1218,7 @@ function App() {
 
             {/* Service 1: Web Dev */}
             {(serviceFilter === "all" || serviceFilter === "development") && (
-              <div className="p-8 rounded-3xl bg-white/80 dark:bg-slate-900/50 border border-slate-200/80 dark:border-white/10 hover:border-indigo-500/40 dark:hover:border-cyan-400/40 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-300 group backdrop-blur-md animated-gradient-border flex flex-col justify-between">
+              <div className="p-8 rounded-3xl bg-white/90 dark:bg-slate-900/50 border border-slate-200/90 dark:border-white/10 shadow-md shadow-slate-900/5 dark:shadow-none hover:border-indigo-500/40 dark:hover:border-cyan-400/40 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-300 group backdrop-blur-md animated-gradient-border flex flex-col justify-between">
                 <div>
                   <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 dark:bg-cyan-400/10 flex items-center justify-center text-indigo-600 dark:text-cyan-400 mb-6 group-hover:scale-110 transition-transform">
                     <Code className="w-7 h-7" />
@@ -1239,7 +1239,7 @@ function App() {
 
             {/* Service 2: UI/UX */}
             {(serviceFilter === "all" || serviceFilter === "design") && (
-              <div className="p-8 rounded-3xl bg-white/80 dark:bg-slate-900/50 border border-slate-200/80 dark:border-white/10 hover:border-cyan-500/40 dark:hover:border-purple-400/40 hover:shadow-2xl hover:shadow-cyan-500/10 transition-all duration-300 group backdrop-blur-md animated-gradient-border flex flex-col justify-between">
+              <div className="p-8 rounded-3xl bg-white/90 dark:bg-slate-900/50 border border-slate-200/90 dark:border-white/10 shadow-md shadow-slate-900/5 dark:shadow-none hover:border-cyan-500/40 dark:hover:border-purple-400/40 hover:shadow-2xl hover:shadow-cyan-500/10 transition-all duration-300 group backdrop-blur-md animated-gradient-border flex flex-col justify-between">
                 <div>
                   <div className="w-14 h-14 rounded-2xl bg-cyan-500/10 dark:bg-purple-400/10 flex items-center justify-center text-cyan-600 dark:text-purple-400 mb-6 group-hover:scale-110 transition-transform">
                     <Palette className="w-7 h-7" />
@@ -1260,7 +1260,7 @@ function App() {
 
             {/* Service 3: Backend */}
             {(serviceFilter === "all" || serviceFilter === "development") && (
-              <div className="p-8 rounded-3xl bg-white/80 dark:bg-slate-900/50 border border-slate-200/80 dark:border-white/10 hover:border-emerald-500/40 dark:hover:border-emerald-400/40 hover:shadow-2xl hover:shadow-emerald-500/10 transition-all duration-300 group backdrop-blur-md animated-gradient-border flex flex-col justify-between">
+              <div className="p-8 rounded-3xl bg-white/90 dark:bg-slate-900/50 border border-slate-200/90 dark:border-white/10 shadow-md shadow-slate-900/5 dark:shadow-none hover:border-emerald-500/40 dark:hover:border-emerald-400/40 hover:shadow-2xl hover:shadow-emerald-500/10 transition-all duration-300 group backdrop-blur-md animated-gradient-border flex flex-col justify-between">
                 <div>
                   <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 dark:bg-emerald-400/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-6 group-hover:scale-110 transition-transform">
                     <Server className="w-7 h-7" />
@@ -1285,10 +1285,10 @@ function App() {
       </section>
 
       {/* Portfolio Section */}
-      <section id="portfolio" className="py-20 sm:py-24 border-t border-slate-200/80 dark:border-white/10 bg-white/50 dark:bg-slate-950/50 relative overflow-hidden scroll-mt-24">
+      <section id="portfolio" className="py-20 sm:py-24 border-t border-slate-300/60 dark:border-white/10 bg-[#e6ecf4]/60 dark:bg-slate-950/50 relative overflow-hidden scroll-mt-24">
         {/* Ambient Glows */}
-        <div className="ambient-glow top-[20%] left-[8%] w-[260px] h-[260px] bg-indigo-500/15 dark:bg-indigo-500/20" />
-        <div className="ambient-glow bottom-[15%] right-[8%] w-[310px] h-[310px] bg-cyan-500/15 dark:bg-cyan-500/20" />
+        <div className="ambient-glow ambient-glow-indigo top-[12%] left-[2%] w-[400px] h-[400px]" />
+        <div className="ambient-glow ambient-glow-cyan bottom-[8%] right-[2%] w-[460px] h-[460px]" />
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 z-10 relative">
 
@@ -1462,7 +1462,7 @@ function App() {
               return (
                 <div
                   key={key}
-                  className="group p-6 rounded-3xl bg-white/80 dark:bg-slate-900/50 border border-slate-200/80 dark:border-white/10 hover:border-cyan-500/40 hover:shadow-2xl hover:shadow-cyan-500/10 transition-all flex flex-col justify-between h-full backdrop-blur-md animated-gradient-border"
+                  className="group p-6 rounded-3xl bg-white/90 dark:bg-slate-900/50 border border-slate-200/90 dark:border-white/10 shadow-md shadow-slate-900/5 dark:shadow-none hover:border-cyan-500/40 hover:shadow-2xl hover:shadow-cyan-500/10 transition-all flex flex-col justify-between h-full backdrop-blur-md animated-gradient-border"
                 >
                   <div>
                     <div className="aspect-video w-full rounded-2xl bg-slate-100 dark:bg-slate-950 mb-5 overflow-hidden flex items-center justify-center border border-slate-200 dark:border-white/10 relative group-hover:scale-[1.02] transition-transform">
@@ -1524,10 +1524,10 @@ function App() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-20 sm:py-24 border-t border-slate-200/80 dark:border-white/10 bg-slate-50/50 dark:bg-[#07080c] relative overflow-hidden scroll-mt-24">
+      <section id="contact" className="py-20 sm:py-24 border-t border-slate-300/60 dark:border-white/10 bg-[#eef2f7]/80 dark:bg-[#07080c] relative overflow-hidden scroll-mt-24">
         {/* Ambient Glows */}
-        <div className="ambient-glow top-[30%] right-[8%] w-[330px] h-[330px] bg-cyan-500/15 dark:bg-cyan-500/20" />
-        <div className="ambient-glow bottom-[10%] left-[8%] w-[270px] h-[270px] bg-indigo-500/15 dark:bg-indigo-500/20" />
+        <div className="ambient-glow ambient-glow-cyan top-[20%] right-[2%] w-[480px] h-[480px]" />
+        <div className="ambient-glow ambient-glow-indigo bottom-[4%] left-[2%] w-[420px] h-[420px]" />
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 z-10 relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 items-start">
